@@ -1,3 +1,3 @@
 User-agent: *
 Allow: /
-Sitemap: https://ririrrinrmmr-lgtm.github.io/kursy-valut/sitemap.xml
+Sitemap: https://ririrrinrmmr-lgtm.github.io/sitemap.xml

@@ -16,7 +16,9 @@ h2{font-size:19px;margin:32px 0 12px}
 .lede{color:var(--muted);margin:0 0 20px}
 .cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
 .card{background:var(--card);border:1px solid var(--line);border-radius:12px;padding:14px 16px}
-.card .code{font-size:13px;color:var(--muted);letter-spacing:.04em;text-transform:uppercase}
+.card .code{font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.card .code a{color:var(--muted);text-decoration:none}
+.card .code a:hover{color:var(--accent);text-decoration:underline}
 .card .val{font-size:22px;font-weight:700;margin:4px 0 2px;font-variant-numeric:tabular-nums}
 .card .nom{font-size:12px;color:var(--muted)}
 table{width:100%;border-collapse:collapse;background:var(--card);border:1px solid var(--line);

@@ -1,0 +1,35 @@
+{
+  "site": {
+    "name": "Курсы валют ЦБ РФ",
+    "tagline": "Официальные курсы Центрального банка — обновление каждый день",
+    "base_url": "https://ririrrinrmmr-lgtm.github.io",
+    "custom_domain": "",
+    "lang": "ru"
+  },
+  "ads": {
+    "enabled": true,
+    "head_html": "",
+    "head": "",
+    "top": "",
+    "middle": "",
+    "bottom": "",
+    "body_end": "<script data-cfasync=\"false\" src=\"https://bauval.org/14/5a1e5f765c9ab867460be05f4d69c2c4\"></script>"
+  },
+  "affiliate": {
+    "enabled": false,
+    "title": "Полезные сервисы",
+    "items": []
+  },
+  "verify_html": "",
+  "verify_files": {},
+  "metrica_id": "",
+  "contacts": {
+    "email": ""
+  },
+  "deploy": {
+    "repo_name": "ririrrinrmmr-lgtm.github.io"
+  },
+  "indexnow_key": "d8d07125a18e53f6c761159cb70df09f",
+  "backfill_days": 90,
+  "archive_limit": 365
+}

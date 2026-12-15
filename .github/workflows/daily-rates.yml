@@ -1,0 +1,53 @@
+name: daily-rates
+
+on:
+  schedule:
+    # UTC: 06:35, 10:35, 14:35 (Тбилиси +4 => 10:35, 14:35, 18:35)
+    - cron: "35 6,10,14 * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: daily-rates
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          fetch-depth: 0
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Собрать сайт из данных ЦБ РФ
+        run: |
+          set -e
+          rm -rf "$RUNNER_TEMP/proj"
+          mkdir -p "$RUNNER_TEMP/proj"
+          cp -r _src/. "$RUNNER_TEMP/proj/"
+          cd "$RUNNER_TEMP/proj"
+          python gen.py
+          cp -r site/. "$GITHUB_WORKSPACE/"
+          mkdir -p "$GITHUB_WORKSPACE/_src/data"
+          cp data/history.json "$GITHUB_WORKSPACE/_src/data/history.json"
+
+      - name: Опубликовать изменения
+        run: |
+          set -e
+          cd "$GITHUB_WORKSPACE"
+          git config user.name "autopilot-bot"
+          git config user.email "autopilot@users.noreply.github.com"
+          git add -A
+          if git diff --cached --quiet; then
+            echo "Нет изменений"
+            exit 0
+          fi
+          git commit -m "rates update (cloud)"
+          git pull --rebase --autostash origin main || true
+          git push origin HEAD:main
